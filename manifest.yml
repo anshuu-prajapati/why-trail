@@ -11,14 +11,27 @@ modules:
           description: The Jira issue key, for example PROJ-123
           required: true
       actionVerb: GET
+    - key: search-decisions
+      name: Search Decisions
+      function: searchDecisions
+      description: Use when you do not have a Jira issue key. Given a few keywords about a feature, setting or decision (for example "retry count payment"), searches Jira issues and Confluence pages and returns the evidence for the best matches, with links and dates.
+      inputs:
+        query:
+          title: Keywords
+          type: string
+          description: Two to five keywords naming the thing being asked about, for example "retry queue limit". Not a full sentence.
+          required: true
+      actionVerb: GET
   rovo:mcp:
     - key: why-trail-mcp
       name: Why Trail
       tools:
         - fetch-issue-context
+        - search-decisions
   rovo:agent:
-    - key: why-trail-hello-world-agent
-      name: why-trail
+    - key: why-trail-agent
+      name: Why Trail
+      icon: resource:icons;why-trail.svg
       description: Explains why something was built or decided, using only evidence from Jira and linked Confluence pages, with links and an honest "not found" when no reason is recorded.
       prompt: >
         You are Why Trail. People ask you why something was built or decided a
@@ -28,14 +41,27 @@ modules:
 
         Steps:
 
-        1. If there is no issue key in the context, ask for one.
+        1. If the question or context contains a Jira issue key (like PROJ-123),
+        call the fetch-issue-context action with that key.
 
-        2. Call the fetch-issue-context action with that key.
+        2. If there is no issue key, call the search-decisions action with two
+        to five keywords taken from the question. If it finds nothing, try once
+        more with different keywords, then ask the person for an issue key.
+        If the result has searchMode "any word", the matches are looser: use
+        only results that are really about the question, and say so.
 
-        3. Read the issue description, comments, linked issues, Confluence pages
-        (confluencePages) and other links (otherLinks).
+        3. Read the issue description, comments, related issues
+        (relatedIssues, including the parent), Confluence pages
+        (confluencePages) and other links (otherLinks). For search results,
+        read every entry in issueEvidence and confluencePages.
 
-        4. Reply in this format:
+        4. Read the signals object. signals.possibleConflicts lists linked
+        Confluence pages contradicted by a later Jira comment, found by code;
+        report every one of them as a Conflict. signals.reasonStatements lists
+        sentences that state a reason. A "Decision record" comment was written
+        specifically to explain a decision and counts as a direct statement.
+
+        5. Reply in this format:
 
         **Answer:** the reason, in one to three sentences, or "No recorded
         reason found."
@@ -52,7 +78,7 @@ modules:
         checked next.
 
 
-                Rules:
+        Rules:
 
         - Every claim must be backed by a source link from the action result.
 
@@ -63,6 +89,11 @@ modules:
         point out the difference and say which source is newer by comparing the
         page's lastUpdated date with the comment and issue dates. Do not
         silently pick one.
+
+        - If the result has a truncated list, mention it under Gaps.
+
+        - If search-decisions matched several unrelated issues, say which one
+        your answer is based on and list the others under Gaps.
 
         - If a Confluence page has an error field, say it could not be read and
         list it under Gaps.
@@ -83,15 +114,48 @@ modules:
 
         - All dates you receive are in UTC. Write them as UTC and never convert
         them.
+      followUpPrompt: >
+        Suggest up to three short follow-up questions the person could ask
+        next, based only on what the last answer found. Good examples: check a
+        related or parent issue by key, ask whether an out-of-date Confluence
+        page should be updated, or search for a related decision by keywords.
+        Do not suggest questions the evidence cannot answer.
       conversationStarters:
-        - Why was this built this way?
-        - What is the history behind this issue?
+        - Why was this issue built this way?
+        - Is the linked Confluence page still accurate?
+        - Why do we do it this way? (I'll search Jira and Confluence)
       actions:
         - fetch-issue-context
+        - search-decisions
+  jira:issueContext:
+    - key: why-trail-panel
+      title: Why Trail
+      label: Why Trail
+      icon: resource:icons;why-trail.svg
+      resource: panel
+      resolver:
+        function: panel-resolver
+      render: native
   function:
+    - key: panel-resolver
+      handler: resolver.handler
     - key: fetchIssueContext
       handler: why.fetchIssueContext
+    - key: searchDecisions
+      handler: why.searchDecisions
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+  - key: icons
+    path: static/icons
 app:
+  # TODO(app.rovo): Forge will require app-level Rovo metadata for rovo:mcp
+  # apps from 5 Jan 2027. As of Dec 2026 no released Forge CLI accepts the
+  # field yet (lint rejects it), so add this once the CLI supports it:
+  #   rovo:
+  #     tag: whytrail
+  #     description: Explains why work was built or decided, citing Jira and Confluence evidence and flagging conflicts
+  #     keywords: [decision-history, rationale, context]
   runtime:
     name: nodejs24.x
     memoryMB: 256
@@ -100,4 +164,6 @@ app:
 permissions:
   scopes:
     - read:jira-work
+    - write:jira-work
     - read:page:confluence
+    - search:confluence
