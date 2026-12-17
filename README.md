@@ -1,14 +1,39 @@
-# Why Trail
+<p align="center">
+  <img src="docs/why-trail.svg" width="72" alt="Why Trail logo">
+</p>
 
-**Know why before you change it.** Why Trail finds the reason behind a Jira
-issue (in its description, comments, related issues and linked Confluence pages),
-cites every source, and warns you when a Confluence page has been overtaken by a
-newer decision in Jira. It does this for people in Jira, for Rovo chat, and for
-AI coding agents through MCP.
+<h1 align="center">Why Trail</h1>
 
-> Codegeist 2026 · Category: **Apps for Software Teams** · Bonus: **Best app with Atlassian MCP**, **Best Rovo agent**
->
-> **[Install Why Trail (Jira + Confluence)](https://developer.atlassian.com/console/install/b7841e7c-d24c-4d70-820d-94609296b3c4?signature=AYABeF5lzlI77AcVik%2FNp1qMv2MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2Mfyx1IA25ORSevkDjMJLQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHYmdpPJ8nvcB80csgIBEIA7oXkVh0HwnoOQUwzseeToTnvF8EQ074IOSBbtK4WtD1kqQu9TAlScUxybk8zEEvhaQHgFVwihiisqXqMAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG6zc9g6WhVD8puLjgHP5WqAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMh7rL2YvOs09lAfpdAgEQgDvBix8PSDQnjbFwCQX2414oxDXwpynkLaZRWiXdq3tjDf2NVfBnmD3QcqvsPPQfhU4j2o2sJ98imwYv8QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQTPTp7dVkmcUl9lJQqFR6EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxeGZJgsn%2BjB%2FmvwKYCARCAO%2FwFdWwwyvwPo9xfGq8ElH4c4u7J4EogceV8vojH9bMAFwX9GsC0RPIPi%2FMLD5YKx4DlqqpQZ1GFVaxCAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIHfASwOUWxBpdi6dEtq2qD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLTu6Dttxre7m3T0dviMVuz3ZyAKTT7Fef0QYxBf5HaFYrRrMYP4pgwfQKeIXAsB5zbiikf9z7DsXfL3B0MZu1dzXo%3D&product=confluence&product=jira)** · **[Demo video (YouTube)](https://youtu.be/W5CVWurUDcc)**
+<p align="center">
+  <strong>Know why before you change it.</strong><br>
+  Finds the reason behind any Jira issue, cites every source, flags Confluence pages that a newer decision has overtaken,
+  and stops AI coding agents from undoing deliberate decisions.
+</p>
+
+<p align="center">
+  <a href="https://developer.atlassian.com/console/install/b7841e7c-d24c-4d70-820d-94609296b3c4?signature=AYABeF5lzlI77AcVik%2FNp1qMv2MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2Mfyx1IA25ORSevkDjMJLQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHYmdpPJ8nvcB80csgIBEIA7oXkVh0HwnoOQUwzseeToTnvF8EQ074IOSBbtK4WtD1kqQu9TAlScUxybk8zEEvhaQHgFVwihiisqXqMAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG6zc9g6WhVD8puLjgHP5WqAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMh7rL2YvOs09lAfpdAgEQgDvBix8PSDQnjbFwCQX2414oxDXwpynkLaZRWiXdq3tjDf2NVfBnmD3QcqvsPPQfhU4j2o2sJ98imwYv8QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQTPTp7dVkmcUl9lJQqFR6EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxeGZJgsn%2BjB%2FmvwKYCARCAO%2FwFdWwwyvwPo9xfGq8ElH4c4u7J4EogceV8vojH9bMAFwX9GsC0RPIPi%2FMLD5YKx4DlqqpQZ1GFVaxCAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIHfASwOUWxBpdi6dEtq2qD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLTu6Dttxre7m3T0dviMVuz3ZyAKTT7Fef0QYxBf5HaFYrRrMYP4pgwfQKeIXAsB5zbiikf9z7DsXfL3B0MZu1dzXo%3D&product=confluence&product=jira"><img alt="Install for Jira + Confluence" src="https://img.shields.io/badge/Install-Jira%20%2B%20Confluence-0052CC?logo=atlassian&logoColor=white"></a>
+  <a href="https://youtu.be/W5CVWurUDcc"><img alt="Watch the demo" src="https://img.shields.io/badge/Demo-YouTube-FF0000?logo=youtube&logoColor=white"></a>
+  <a href="https://anshuu-prajapati.github.io/why-trail/"><img alt="Project site" src="https://img.shields.io/badge/Site-github.io-5E4DB2"></a>
+  <a href="https://devpost.com/software/why-trail"><img alt="Devpost" src="https://img.shields.io/badge/Devpost-Codegeist%202026-003E54?logo=devpost&logoColor=white"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-green"></a>
+</p>
+
+<p align="center">
+  <img alt="Atlassian Forge" src="https://img.shields.io/badge/Atlassian%20Forge-UI%20Kit-1B1736">
+  <img alt="Rovo agent" src="https://img.shields.io/badge/Rovo-agent%20%2B%20actions-1B1736">
+  <img alt="Atlassian MCP" src="https://img.shields.io/badge/Atlassian%20MCP-rovo%3Amcp-1B1736">
+  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-1B1736?logo=nodedotjs">
+</p>
+
+> **Codegeist 2026** · Category: **Apps for Software Teams** · Bonus: **Best app with Atlassian MCP**
+
+## Demo video
+
+[![Watch the Why Trail demo on YouTube](https://img.youtube.com/vi/W5CVWurUDcc/maxresdefault.jpg)](https://youtu.be/W5CVWurUDcc)
+
+*Under 4 minutes: Claude Code checks Why Trail over MCP before changing code, the Jira panel flags an out-of-date Confluence page, and the Rovo agent answers with sources.*
+
+![Why Trail in the Jira issue view: the panel warns that the linked Confluence page says 3 retries but a newer comment says 5](docs/images/01-jira-panel-conflict.png)
 
 ---
 
@@ -51,13 +76,23 @@ the decision changed.
 
 ---
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Claude Code calls the Why Trail MCP tool and learns that 5 retries is current](docs/images/02-claude-code-mcp.png) **Claude Code over MCP.** The agent calls `fetch-issue-context`, sees the conflict, and treats 5 retries as current. | ![Why Trail Rovo agent answer with Confidence and Gaps](docs/images/03-rovo-agent-answer.png) **Rovo agent.** Every claim is sourced. Confidence drops to Medium because the page and the comments disagree. |
+| ![Keyword search in Rovo without an issue key](docs/images/04-rovo-keyword-search.png) **No issue key needed.** "Why do we retry payment webhooks?" searches Jira and Confluence. | ![Panel showing No recorded reason on OD-3](docs/images/05-no-recorded-reason.png) **Honest when nothing is recorded.** OD-3 shows "No recorded reason". |
+| ![Record a decision form](docs/images/06-record-decision-form.png) **Record decision.** Decision, Why, and Alternatives considered. | ![Decision saved and used as evidence](docs/images/07-decision-recorded.png) **Closes the loop.** The saved decision becomes the strongest evidence. |
+
+---
+
 ## Install (for judges)
 
 **Requirements:** an Atlassian Cloud site with **Jira** and **Confluence**.
 **Rovo** must be enabled for the chat agent; the Jira panel and MCP work
 without the chat.
 
-1. Open the **Install Why Trail** link at the top of this page, choose your
+1. Open the **Install** badge link at the top of this page, choose your
    site, and approve. The link installs the app for both **Jira** and
    **Confluence**.
 2. Approve the permissions. Why Trail asks for:

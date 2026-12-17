@@ -98,6 +98,14 @@
   td code { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; }
   tr:last-child td { border-bottom: 0; }
 
+  /* Screenshots */
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .shots figure { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .shots img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  .shots figcaption { padding: 14px 18px; color: var(--ink-2); font-size: 15px; }
+  .shots figcaption strong { color: var(--ink); }
+  .shots .wide { grid-column: 1 / -1; }
+
   footer { background: var(--ink); color: #C9C3E8; padding: 36px 0; font-size: 14px; }
   footer a { color: var(--lilac); }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -116,6 +124,7 @@
       <a class="btn primary" href="https://developer.atlassian.com/console/install/b7841e7c-d24c-4d70-820d-94609296b3c4?signature=AYABeF5lzlI77AcVik%2FNp1qMv2MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2Mfyx1IA25ORSevkDjMJLQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHYmdpPJ8nvcB80csgIBEIA7oXkVh0HwnoOQUwzseeToTnvF8EQ074IOSBbtK4WtD1kqQu9TAlScUxybk8zEEvhaQHgFVwihiisqXqMAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG6zc9g6WhVD8puLjgHP5WqAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMh7rL2YvOs09lAfpdAgEQgDvBix8PSDQnjbFwCQX2414oxDXwpynkLaZRWiXdq3tjDf2NVfBnmD3QcqvsPPQfhU4j2o2sJ98imwYv8QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQTPTp7dVkmcUl9lJQqFR6EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxeGZJgsn%2BjB%2FmvwKYCARCAO%2FwFdWwwyvwPo9xfGq8ElH4c4u7J4EogceV8vojH9bMAFwX9GsC0RPIPi%2FMLD5YKx4DlqqpQZ1GFVaxCAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIHfASwOUWxBpdi6dEtq2qD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLTu6Dttxre7m3T0dviMVuz3ZyAKTT7Fef0QYxBf5HaFYrRrMYP4pgwfQKeIXAsB5zbiikf9z7DsXfL3B0MZu1dzXo%3D&amp;product=confluence&amp;product=jira">Install for Jira + Confluence</a>
       <a class="btn ghost" href="https://youtu.be/W5CVWurUDcc">Watch the demo</a>
       <a class="btn ghost" href="https://github.com/anshuu-prajapati/why-trail">Source on GitHub</a>
+      <a class="btn ghost" href="https://devpost.com/software/why-trail">Devpost</a>
     </div>
     <div class="tags"><span>Atlassian Forge</span><span>Rovo agent</span><span>Atlassian MCP</span><span>Jira + Confluence</span></div>
   </div>
@@ -186,6 +195,22 @@
         <div><small>Confluence · Payment retry design · older</small><code>… a retry queue with 3 attempts …</code></div>
         <div><small>Jira · OD-2 comment · newer</small><code>… we raised retries from 3 to 5 …</code></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">See it working</div>
+    <h2>Screenshots from the demo</h2>
+    <div class="shots">
+      <figure class="wide"><img src="images/01-jira-panel-conflict.png" alt="Jira panel. The linked page says 3 retries, a newer comment says 5. Why Trail names both and says which is newer." loading="lazy"><figcaption><strong>Jira panel.</strong> The linked page says 3 retries, a newer comment says 5. Why Trail names both and says which is newer.</figcaption></figure>
+      <figure><img src="images/02-claude-code-mcp.png" alt="Claude Code over MCP. The agent checks Why Trail before touching the code and treats 5 retries as current." loading="lazy"><figcaption><strong>Claude Code over MCP.</strong> The agent checks Why Trail before touching the code and treats 5 retries as current.</figcaption></figure>
+      <figure><img src="images/03-rovo-agent-answer.png" alt="Rovo agent. Sourced answer; Confidence is capped at Medium because sources disagree." loading="lazy"><figcaption><strong>Rovo agent.</strong> Sourced answer; Confidence is capped at Medium because sources disagree.</figcaption></figure>
+      <figure><img src="images/04-rovo-keyword-search.png" alt="No issue key needed. "Why do we retry payment webhooks?" searches Jira and Confluence." loading="lazy"><figcaption><strong>No issue key needed.</strong> "Why do we retry payment webhooks?" searches Jira and Confluence.</figcaption></figure>
+      <figure><img src="images/05-no-recorded-reason.png" alt="Honest when nothing is recorded. OD-3 shows "No recorded reason" instead of a guess." loading="lazy"><figcaption><strong>Honest when nothing is recorded.</strong> OD-3 shows "No recorded reason" instead of a guess.</figcaption></figure>
+      <figure><img src="images/06-record-decision-form.png" alt="Record decision. Decision, Why and Alternatives considered, saved as a comment." loading="lazy"><figcaption><strong>Record decision.</strong> Decision, Why and Alternatives considered, saved as a comment.</figcaption></figure>
+      <figure><img src="images/07-decision-recorded.png" alt="Closes the loop. The saved decision becomes the strongest evidence." loading="lazy"><figcaption><strong>Closes the loop.</strong> The saved decision becomes the strongest evidence.</figcaption></figure>
     </div>
   </div>
 </section>
