@@ -31,7 +31,7 @@
 
 [![Watch the Why Trail demo on YouTube](https://img.youtube.com/vi/W5CVWurUDcc/maxresdefault.jpg)](https://youtu.be/W5CVWurUDcc)
 
-*Under 4 minutes: Claude Code checks Why Trail over MCP before changing code, the Jira panel flags an out-of-date Confluence page, and the Rovo agent answers with sources.*
+*2.5 minutes: Claude Code checks Why Trail over MCP before changing code, the Jira panel flags an out-of-date Confluence page, and the Rovo agent answers with sources.*
 
 ![Why Trail in the Jira issue view: the panel warns that the linked Confluence page says 3 retries but a newer comment says 5](docs/images/01-jira-panel-conflict.png)
 
