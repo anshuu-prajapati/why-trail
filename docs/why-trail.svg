@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Why Trail">
+  <rect width="48" height="48" rx="11" fill="#5E4DB2"/>
+  <!-- dotted trail leading up to the question -->
+  <path d="M9 39 C 15 37, 16 31, 21 29" fill="none" stroke="#DFD8FD" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/>
+  <!-- question mark -->
+  <path d="M23 17.5 C 23 13.5, 26 11, 30 11 C 34 11, 37 13.6, 37 17.2 C 37 20.6, 34.6 22, 32.6 23.2 C 31 24.2, 30.3 25.2, 30.3 27.3"
+        fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="30.3" cy="34.5" r="2.7" fill="#FFFFFF"/>
+</svg>
